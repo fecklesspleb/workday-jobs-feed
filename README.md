@@ -77,7 +77,7 @@ GitHub disables scheduled workflows in public repositories after 60 days with no
 
 ## The Apify option
 
-`--source apify` sends the same site list to the [Workday Jobs Scraper](https://apify.com/fecklesspleb/workday-jobs-scraper) Actor on Apify in one `run-sync-get-dataset-items` call. Disclosure: I built and sell usage of that Actor. It reads every job's detail page, so each row comes with the exact posting date, the full location list, the hiring entity, employment type and any pay range written in the description, and it keeps its own "already returned" state on Apify (`onlyNewJobs`), so a daily run is charged only for jobs it has not returned before. Its `uid` has the same format as the script's, so switching sources does not report old jobs again.
+`--source apify` sends the same site list to the [Workday Jobs Scraper: myworkdayjobs Career Sites](https://apify.com/fecklesspleb/workday-jobs-scraper) Actor on Apify in one `run-sync-get-dataset-items` call. Disclosure: I built and sell usage of that Actor. It is not affiliated with Workday, and it reads public career sites (`myworkdayjobs.com` and `myworkdaysite.com`) with no login. It reads every job's detail page, so each row comes with the exact posting date, the full location list, the hiring entity, employment type and any pay range written in the description, and it keeps its own "already returned" state on Apify (`onlyNewJobs`), so a daily run is charged only for jobs it has not returned before. Its `uid` has the same format as the script's, so switching sources does not report old jobs again.
 
 ```bash
 export APIFY_TOKEN=...   # Apify Console > Settings > API & Integrations
@@ -121,6 +121,7 @@ The live tests read Workday's own career site twice, once normally and once with
 - A tenant may decide to block this endpoint or change it; it is not a documented public API.
 - The Apify sync endpoint waits at most 300 seconds. If a run takes longer you get HTTP 408 (the run keeps going on Apify); list fewer sites or add keywords.
 - Some employers' own site terms say more than robots.txt does. Read them for the companies you track.
+- Some Workday sites rate-limit requests (HTTP 429) or go offline for maintenance, and not every site will read cleanly. This is true for the Actor as well as the script.
 
 ## License
 
