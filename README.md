@@ -123,6 +123,18 @@ The live tests read Workday's own career site twice, once normally and once with
 - Some employers' own site terms say more than robots.txt does. Read them for the companies you track.
 - Some Workday sites rate-limit requests (HTTP 429) or go offline for maintenance, and not every site will read cleanly. This is true for the Actor as well as the script.
 
+## Live tag and data-only drift
+
+The daily workflow commits `data/jobs.csv` and `data/new_jobs.csv` to `main`, so `main` moves every day. The workflow is not pinned to a tag: each scheduled run uses whatever `main` is at that moment.
+
+Commits that only touch `data/*.csv` are exempt from the tagged-commit rule. The live tag therefore marks the last commit that changed anything outside `data/`. To check that the tag still describes the code that runs:
+
+```bash
+git diff --stat <tag>..main -- . ':!data'
+```
+
+An empty result means the live code is the tagged code. If it prints anything, the repository gets a new tag on the latest code commit. Existing tags are never moved or deleted.
+
 ## License
 
 MIT
